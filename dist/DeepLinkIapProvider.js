@@ -705,6 +705,10 @@ const DeepLinkIapProvider = ({ children, }) => {
                 loggerRef.current.error(`Deep link not found. The short code '${uppercasedShortCode}' may not exist for company '${linkCompanyCode}'. Not storing it.`);
                 return;
             }
+            if (response.status === 429) {
+                loggerRef.current.warn(`Rate limited. The short code '${uppercasedShortCode}' was not stored.`);
+                return;
+            }
             if (response.status !== 200) {
                 verboseLog(`Deep link data API error (${response.status})`);
                 unverifiedReason = 'The server could not confirm the short code';

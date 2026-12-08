@@ -858,6 +858,11 @@ const DeepLinkIapProvider: React.FC<T_DEEPLINK_IAP_PROVIDER> = ({
         return;
       }
 
+      if (response.status === 429) {
+        loggerRef.current.warn(`Rate limited. The short code '${uppercasedShortCode}' was not stored.`);
+        return;
+      }
+
       if (response.status !== 200) {
         verboseLog(`Deep link data API error (${response.status})`);
         unverifiedReason = 'The server could not confirm the short code';
