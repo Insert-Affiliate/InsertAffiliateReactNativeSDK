@@ -37,7 +37,7 @@ type T_DEEPLINK_IAP_CONTEXT = {
     setInsertAffiliateIdentifier: (referringLink: string) => Promise<void | string>;
     setInsertAffiliateIdentifierChangeCallback: (callback: InsertAffiliateIdentifierChangeCallback | null) => void;
     handleInsertLinks: (url: string) => Promise<boolean>;
-    initialize: (code: string | null, verboseLogging?: boolean, insertLinksEnabled?: boolean, insertLinksClipboardEnabled?: boolean, affiliateAttributionActiveTime?: number, preventAffiliateTransfer?: boolean) => Promise<void>;
+    initialize: (code: string | null, verboseLogging?: boolean, insertLinksEnabled?: boolean, insertLinksClipboardEnabled?: boolean, affiliateAttributionActiveTime?: number, preventAffiliateTransfer?: boolean, insertLinksClipboardOnly?: boolean) => Promise<void>;
     setLogger: (logger: InsertAffiliateLogger) => void;
     isInitialized: boolean;
     createAffiliateForUser: (email: string, name: string, options?: ReferrerAccountOptions) => Promise<ReferralEnrolResult>;

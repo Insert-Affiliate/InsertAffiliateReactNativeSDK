@@ -84,7 +84,7 @@ exports.DeepLinkIapContext = (0, react_1.createContext)({
     setInsertAffiliateIdentifier: (referringLink) => __awaiter(void 0, void 0, void 0, function* () { }),
     setInsertAffiliateIdentifierChangeCallback: (callback) => { },
     handleInsertLinks: (url) => __awaiter(void 0, void 0, void 0, function* () { return false; }),
-    initialize: (code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer) => __awaiter(void 0, void 0, void 0, function* () { }),
+    initialize: (code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly) => __awaiter(void 0, void 0, void 0, function* () { }),
     setLogger: (logger) => { },
     isInitialized: false,
     createAffiliateForUser: (email, name, options) => __awaiter(void 0, void 0, void 0, function* () { return ({ status: 'error', errorCode: 'NOT_INITIALIZED' }); }),
@@ -133,7 +133,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     const handleInsertLinksImplRef = (0, react_1.useRef)(null);
     const referralDepsRef = (0, react_1.useRef)(null);
     // MARK: Initialize the SDK
-    const initializeImpl = (companyCodeParam_1, ...args_1) => __awaiter(void 0, [companyCodeParam_1, ...args_1], void 0, function* (companyCodeParam, verboseLoggingParam = false, insertLinksEnabledParam = false, insertLinksClipboardEnabledParam = false, affiliateAttributionActiveTimeParam, preventAffiliateTransferParam = false) {
+    const initializeImpl = (companyCodeParam_1, ...args_1) => __awaiter(void 0, [companyCodeParam_1, ...args_1], void 0, function* (companyCodeParam, verboseLoggingParam = false, insertLinksEnabledParam = false, insertLinksClipboardEnabledParam = false, affiliateAttributionActiveTimeParam, preventAffiliateTransferParam = false, insertLinksClipboardOnlyParam = false) {
         // Prevent multiple concurrent initialization attempts
         if (isInitialized || isInitializingRef.current) {
             return;
@@ -142,10 +142,11 @@ const DeepLinkIapProvider = ({ children, }) => {
         setVerboseLogging(verboseLoggingParam);
         verboseLoggingRef.current = verboseLoggingParam;
         setInsertLinksEnabled(insertLinksEnabledParam);
-        setInsertLinksClipboardEnabled(insertLinksClipboardEnabledParam);
+        const readsClipboard = insertLinksClipboardEnabledParam || insertLinksClipboardOnlyParam;
+        setInsertLinksClipboardEnabled(readsClipboard);
         // The clipboard read happens later in this same call, before React has re-rendered,
         // so it must read the ref rather than the state value captured by this closure.
-        insertLinksClipboardEnabledRef.current = insertLinksClipboardEnabledParam;
+        insertLinksClipboardEnabledRef.current = readsClipboard;
         if (affiliateAttributionActiveTimeParam !== undefined) {
             setAffiliateAttributionActiveTime(affiliateAttributionActiveTimeParam);
         }
@@ -183,8 +184,13 @@ const DeepLinkIapProvider = ({ children, }) => {
                 // Set flag immediately to prevent concurrent init calls from sending twice
                 yield saveValueInAsync(ASYNC_KEYS.SYSTEM_INFO_SENT, 'pending');
                 try {
-                    const enhancedSystemInfo = yield getEnhancedSystemInfo();
-                    yield sendSystemInfoToBackend(enhancedSystemInfo);
+                    if (insertLinksClipboardOnlyParam) {
+                        yield sendClipboardIdToBackend();
+                    }
+                    else {
+                        const enhancedSystemInfo = yield getEnhancedSystemInfo();
+                        yield sendSystemInfoToBackend(enhancedSystemInfo);
+                    }
                 }
                 catch (error) {
                     // Remove flag on failure so it retries next launch
@@ -1294,6 +1300,17 @@ const DeepLinkIapProvider = ({ children, }) => {
             return systemInfo;
         }
     });
+    // Sends the clipboard ID with no device details, and nothing at all when there isn't one
+    const sendClipboardIdToBackend = () => __awaiter(void 0, void 0, void 0, function* () {
+        const clipboardID = yield getClipboardUUID();
+        if (!clipboardID) {
+            // Marked as done so the paste prompt doesn't come back on every launch
+            yield saveValueInAsync(ASYNC_KEYS.SYSTEM_INFO_SENT, 'true');
+            verboseLog('Clipboard only: no click ID on the clipboard, nothing sent');
+            return;
+        }
+        yield sendSystemInfoToBackend({ clipboardID });
+    });
     // Sends enhanced system info to the backend API for deep link event tracking
     const sendSystemInfoToBackend = (systemInfo) => __awaiter(void 0, void 0, void 0, function* () {
         if (verboseLoggingRef.current) {
@@ -1980,8 +1997,8 @@ const DeepLinkIapProvider = ({ children, }) => {
     // STABLE WRAPPERS: useCallback with [] deps that delegate to refs
     // These provide stable function references that always call current implementations
     // ============================================================================
-    const initialize = (0, react_1.useCallback)((code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer) => __awaiter(void 0, void 0, void 0, function* () {
-        return initializeImplRef.current(code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer);
+    const initialize = (0, react_1.useCallback)((code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly) => __awaiter(void 0, void 0, void 0, function* () {
+        return initializeImplRef.current(code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly);
     }), []);
     const setShortCode = (0, react_1.useCallback)((shortCode, options) => __awaiter(void 0, void 0, void 0, function* () {
         return setShortCodeImplRef.current(shortCode, options);
