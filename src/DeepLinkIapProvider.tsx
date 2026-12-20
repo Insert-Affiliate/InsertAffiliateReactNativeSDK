@@ -71,7 +71,7 @@ type T_DEEPLINK_IAP_CONTEXT = {
   ) => Promise<void | string>;
   setInsertAffiliateIdentifierChangeCallback: (callback: InsertAffiliateIdentifierChangeCallback | null) => void;
   handleInsertLinks: (url: string) => Promise<boolean>;
-  initialize: (code: string | null, verboseLogging?: boolean, insertLinksEnabled?: boolean, insertLinksClipboardEnabled?: boolean, affiliateAttributionActiveTime?: number, preventAffiliateTransfer?: boolean) => Promise<void>;
+  initialize: (code: string | null, verboseLogging?: boolean, insertLinksEnabled?: boolean, insertLinksClipboardEnabled?: boolean, affiliateAttributionActiveTime?: number, preventAffiliateTransfer?: boolean, insertLinksClipboardOnly?: boolean) => Promise<void>;
   setLogger: (logger: InsertAffiliateLogger) => void;
   isInitialized: boolean;
   // In-app referrals (see referrals.ts)
@@ -164,7 +164,7 @@ export const DeepLinkIapContext = createContext<T_DEEPLINK_IAP_CONTEXT>({
   setInsertAffiliateIdentifier: async (referringLink: string) => {},
   setInsertAffiliateIdentifierChangeCallback: (callback: InsertAffiliateIdentifierChangeCallback | null) => {},
   handleInsertLinks: async (url: string) => false,
-  initialize: async (code: string | null, verboseLogging?: boolean, insertLinksEnabled?: boolean, insertLinksClipboardEnabled?: boolean, affiliateAttributionActiveTime?: number, preventAffiliateTransfer?: boolean) => {},
+  initialize: async (code: string | null, verboseLogging?: boolean, insertLinksEnabled?: boolean, insertLinksClipboardEnabled?: boolean, affiliateAttributionActiveTime?: number, preventAffiliateTransfer?: boolean, insertLinksClipboardOnly?: boolean) => {},
   setLogger: (logger: InsertAffiliateLogger) => {},
   isInitialized: false,
   createAffiliateForUser: async (email: string, name: string, options?: ReferrerAccountOptions) => ({ status: 'error', errorCode: 'NOT_INITIALIZED' }),
@@ -203,7 +203,7 @@ const DeepLinkIapProvider: React.FC<T_DEEPLINK_IAP_PROVIDER> = ({
   const preventAffiliateTransferRef = useRef<boolean>(false);
 
   // Refs for implementation functions (ref callback pattern for stable + fresh)
-  const initializeImplRef = useRef<(code: string | null, verboseLogging?: boolean, insertLinksEnabled?: boolean, insertLinksClipboardEnabled?: boolean, affiliateAttributionActiveTime?: number, preventAffiliateTransfer?: boolean) => Promise<void>>(null as any);
+  const initializeImplRef = useRef<(code: string | null, verboseLogging?: boolean, insertLinksEnabled?: boolean, insertLinksClipboardEnabled?: boolean, affiliateAttributionActiveTime?: number, preventAffiliateTransfer?: boolean, insertLinksClipboardOnly?: boolean) => Promise<void>>(null as any);
   const setShortCodeImplRef = useRef<(shortCode: string, options?: { onLookupFailed?: () => void }) => Promise<boolean>>(null as any);
   const getAffiliateDetailsImplRef = useRef<(affiliateCode: string) => Promise<AffiliateDetails>>(null as any);
   const getAffiliateLookupResultImplRef = useRef<(affiliateCode: string, trackUsage?: boolean) => Promise<AffiliateLookupResult>>(null as any);
@@ -220,7 +220,7 @@ const DeepLinkIapProvider: React.FC<T_DEEPLINK_IAP_PROVIDER> = ({
   const referralDepsRef = useRef<ReferralDeps>(null as any);
 
   // MARK: Initialize the SDK
-  const initializeImpl = async (companyCodeParam: string | null, verboseLoggingParam: boolean = false, insertLinksEnabledParam: boolean = false, insertLinksClipboardEnabledParam: boolean = false, affiliateAttributionActiveTimeParam?: number, preventAffiliateTransferParam: boolean = false): Promise<void> => {
+  const initializeImpl = async (companyCodeParam: string | null, verboseLoggingParam: boolean = false, insertLinksEnabledParam: boolean = false, insertLinksClipboardEnabledParam: boolean = false, affiliateAttributionActiveTimeParam?: number, preventAffiliateTransferParam: boolean = false, insertLinksClipboardOnlyParam: boolean = false): Promise<void> => {
     // Prevent multiple concurrent initialization attempts
     if (isInitialized || isInitializingRef.current) {
       return;
@@ -230,10 +230,11 @@ const DeepLinkIapProvider: React.FC<T_DEEPLINK_IAP_PROVIDER> = ({
     setVerboseLogging(verboseLoggingParam);
     verboseLoggingRef.current = verboseLoggingParam;
     setInsertLinksEnabled(insertLinksEnabledParam);
-    setInsertLinksClipboardEnabled(insertLinksClipboardEnabledParam);
+    const readsClipboard = insertLinksClipboardEnabledParam || insertLinksClipboardOnlyParam;
+    setInsertLinksClipboardEnabled(readsClipboard);
     // The clipboard read happens later in this same call, before React has re-rendered,
     // so it must read the ref rather than the state value captured by this closure.
-    insertLinksClipboardEnabledRef.current = insertLinksClipboardEnabledParam;
+    insertLinksClipboardEnabledRef.current = readsClipboard;
     if (affiliateAttributionActiveTimeParam !== undefined) {
       setAffiliateAttributionActiveTime(affiliateAttributionActiveTimeParam);
     }
@@ -274,8 +275,12 @@ const DeepLinkIapProvider: React.FC<T_DEEPLINK_IAP_PROVIDER> = ({
         // Set flag immediately to prevent concurrent init calls from sending twice
         await saveValueInAsync(ASYNC_KEYS.SYSTEM_INFO_SENT, 'pending');
         try {
-          const enhancedSystemInfo = await getEnhancedSystemInfo();
-          await sendSystemInfoToBackend(enhancedSystemInfo);
+          if (insertLinksClipboardOnlyParam) {
+            await sendClipboardIdToBackend();
+          } else {
+            const enhancedSystemInfo = await getEnhancedSystemInfo();
+            await sendSystemInfoToBackend(enhancedSystemInfo);
+          }
         } catch (error) {
           // Remove flag on failure so it retries next launch
           await AsyncStorage.removeItem(ASYNC_KEYS.SYSTEM_INFO_SENT);
@@ -1511,6 +1516,18 @@ const DeepLinkIapProvider: React.FC<T_DEEPLINK_IAP_PROVIDER> = ({
     }
   };
 
+  // Sends the clipboard ID with no device details, and nothing at all when there isn't one
+  const sendClipboardIdToBackend = async (): Promise<void> => {
+    const clipboardID = await getClipboardUUID();
+    if (!clipboardID) {
+      // Marked as done so the paste prompt doesn't come back on every launch
+      await saveValueInAsync(ASYNC_KEYS.SYSTEM_INFO_SENT, 'true');
+      verboseLog('Clipboard only: no click ID on the clipboard, nothing sent');
+      return;
+    }
+    await sendSystemInfoToBackend({ clipboardID });
+  };
+
   // Sends enhanced system info to the backend API for deep link event tracking
   const sendSystemInfoToBackend = async (systemInfo: {[key: string]: any}): Promise<void> => {
     if (verboseLoggingRef.current) {
@@ -2308,9 +2325,10 @@ const DeepLinkIapProvider: React.FC<T_DEEPLINK_IAP_PROVIDER> = ({
     insertLinksEnabled?: boolean,
     insertLinksClipboardEnabled?: boolean,
     affiliateAttributionActiveTime?: number,
-    preventAffiliateTransfer?: boolean
+    preventAffiliateTransfer?: boolean,
+    insertLinksClipboardOnly?: boolean
   ): Promise<void> => {
-    return initializeImplRef.current(code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer);
+    return initializeImplRef.current(code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly);
   }, []);
 
   const setShortCode = useCallback(async (shortCode: string, options?: { onLookupFailed?: () => void }): Promise<boolean> => {
