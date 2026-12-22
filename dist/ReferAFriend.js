@@ -1,40 +1,6 @@
 "use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
+const tslib_1 = require("tslib");
 // Drop-in "Refer a friend" screen. Must be rendered inside DeepLinkIapProvider.
 //
 // States: loading -> not enrolled (email + name, "Get my link") -> code step
@@ -43,10 +9,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 // A connected device whose details cannot be loaded (offline, server error)
 // shows "Try again" instead of the sign-up form.
 // Store rules: share sheet only, no Contacts access, nothing gated behind sharing.
-const react_1 = __importStar(require("react"));
+const react_1 = tslib_1.__importStar(require("react"));
 const react_native_1 = require("react-native");
-const clipboard_1 = __importDefault(require("@react-native-clipboard/clipboard"));
-const useDeepLinkIapProvider_1 = __importDefault(require("./useDeepLinkIapProvider"));
+const clipboard_1 = tslib_1.__importDefault(require("@react-native-clipboard/clipboard"));
+const useDeepLinkIapProvider_1 = tslib_1.__importDefault(require("./useDeepLinkIapProvider"));
 const referralStrings_1 = require("./referralStrings");
 const referrals_1 = require("./referrals");
 const DEFAULT_PRIMARY_COLOR = '#6A0DAD';
@@ -94,7 +60,7 @@ const ReferAFriend = ({ visible, onClose, email: emailProp, name: nameProp, appU
     const radius = typeof cornerRadius === 'number' && Number.isFinite(cornerRadius) && cornerRadius >= 0 ? cornerRadius : null;
     const controlRadius = radius === null ? null : { borderRadius: radius };
     const sheetRadius = radius === null ? null : { borderTopLeftRadius: radius, borderTopRightRadius: radius };
-    const showEnrolled = (0, react_1.useCallback)((fallback) => __awaiter(void 0, void 0, void 0, function* () {
+    const showEnrolled = (0, react_1.useCallback)((fallback) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         const loaded = yield getMyAffiliateDetails();
         if (loaded) {
             setDetails(loaded);
@@ -113,7 +79,7 @@ const ReferAFriend = ({ visible, onClose, email: emailProp, name: nameProp, appU
     // closed or reopened, or "Try again" was pressed) stops without updating.
     const loadIdRef = (0, react_1.useRef)(0);
     // Never rejects: an unexpected error shows the "Try again" step.
-    const load = () => __awaiter(void 0, void 0, void 0, function* () {
+    const load = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         const loadId = ++loadIdRef.current;
         const isCurrent = () => loadIdRef.current === loadId;
         setStep('loading');
@@ -126,7 +92,7 @@ const ReferAFriend = ({ visible, onClose, email: emailProp, name: nameProp, appU
                 setStep('failed');
         }
     });
-    const loadSteps = (isCurrent) => __awaiter(void 0, void 0, void 0, function* () {
+    const loadSteps = (isCurrent) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         const showEnrol = () => {
             setDetails(null);
             setAffiliate(null);
@@ -181,7 +147,7 @@ const ReferAFriend = ({ visible, onClose, email: emailProp, name: nameProp, appU
     }, [visible]);
     // noticeKey is the text shown once a code is on its way: the first one, or
     // the one "Send a new code" asked for.
-    const handleResult = (result_1, ...args_1) => __awaiter(void 0, [result_1, ...args_1], void 0, function* (result, noticeKey = 'codeSentNotice') {
+    const handleResult = (result_1, ...args_1) => tslib_1.__awaiter(void 0, [result_1, ...args_1], void 0, function* (result, noticeKey = 'codeSentNotice') {
         if (result.status === 'verificationRequired') {
             setCode('');
             setNotice((0, referralStrings_1.formatReferralString)(t(noticeKey), { email: email.trim() }));
@@ -197,7 +163,7 @@ const ReferAFriend = ({ visible, onClose, email: emailProp, name: nameProp, appU
     // A ref, not the busy state, guards submits: two taps in the same frame both
     // see the same busy value, but the ref changes at once.
     const submittingRef = (0, react_1.useRef)(false);
-    const run = (action) => __awaiter(void 0, void 0, void 0, function* () {
+    const run = (action) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         if (submittingRef.current)
             return;
         submittingRef.current = true;
@@ -218,14 +184,14 @@ const ReferAFriend = ({ visible, onClose, email: emailProp, name: nameProp, appU
         setNotice('');
         load();
     };
-    const onGetLink = () => run(() => __awaiter(void 0, void 0, void 0, function* () {
+    const onGetLink = () => run(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         setNotice('');
         yield handleResult(yield createAffiliateForUser(email.trim(), name.trim(), accountOptions));
     }));
-    const onVerify = () => run(() => __awaiter(void 0, void 0, void 0, function* () {
+    const onVerify = () => run(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         yield handleResult(yield verifyAffiliateCode(email.trim(), code, name.trim(), accountOptions));
     }));
-    const onResend = () => run(() => __awaiter(void 0, void 0, void 0, function* () {
+    const onResend = () => run(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         yield handleResult(yield createAffiliateForUser(email.trim(), name.trim(), accountOptions), 'codeResentNotice');
     }));
     const shareText = affiliate ? (0, referrals_1.buildReferralShareText)(affiliate, config ? config.companyName : '', shareMessage) : '';

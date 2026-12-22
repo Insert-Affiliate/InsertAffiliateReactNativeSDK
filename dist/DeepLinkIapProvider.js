@@ -1,50 +1,16 @@
 "use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DeepLinkIapContext = void 0;
-const react_1 = __importStar(require("react"));
+const tslib_1 = require("tslib");
+const react_1 = tslib_1.__importStar(require("react"));
 const react_native_1 = require("react-native");
-const axios_1 = __importDefault(require("axios"));
-const async_storage_1 = __importDefault(require("@react-native-async-storage/async-storage"));
-const clipboard_1 = __importDefault(require("@react-native-clipboard/clipboard"));
-const netinfo_1 = __importDefault(require("@react-native-community/netinfo"));
-const react_native_device_info_1 = __importDefault(require("react-native-device-info"));
+const axios_1 = tslib_1.__importDefault(require("axios"));
+const async_storage_1 = tslib_1.__importDefault(require("@react-native-async-storage/async-storage"));
+const clipboard_1 = tslib_1.__importDefault(require("@react-native-clipboard/clipboard"));
+const netinfo_1 = tslib_1.__importDefault(require("@react-native-community/netinfo"));
+const react_native_device_info_1 = tslib_1.__importDefault(require("react-native-device-info"));
 const react_native_play_install_referrer_1 = require("react-native-play-install-referrer");
-const referrals = __importStar(require("./referrals"));
+const referrals = tslib_1.__importStar(require("./referrals"));
 // Development environment check for React Native
 const isDevelopmentEnvironment = typeof __DEV__ !== 'undefined' && __DEV__;
 const ASYNC_KEYS = {
@@ -70,31 +36,31 @@ exports.DeepLinkIapContext = (0, react_1.createContext)({
     referrerLink: '',
     userId: '',
     OfferCode: null,
-    returnInsertAffiliateIdentifier: (ignoreTimeout) => __awaiter(void 0, void 0, void 0, function* () { return ''; }),
-    isAffiliateAttributionValid: () => __awaiter(void 0, void 0, void 0, function* () { return false; }),
-    getAffiliateStoredDate: () => __awaiter(void 0, void 0, void 0, function* () { return null; }),
-    getAffiliateExpiryTimestamp: () => __awaiter(void 0, void 0, void 0, function* () { return null; }),
-    validatePurchaseWithIapticAPI: (jsonIapPurchase, iapticAppId, iapticAppName, iapticPublicKey) => __awaiter(void 0, void 0, void 0, function* () { return false; }),
-    returnUserAccountTokenAndStoreExpectedTransaction: () => __awaiter(void 0, void 0, void 0, function* () { return ''; }),
-    storeExpectedStoreTransaction: (purchaseToken) => __awaiter(void 0, void 0, void 0, function* () { }),
-    trackEvent: (eventName) => __awaiter(void 0, void 0, void 0, function* () { }),
-    setShortCode: (shortCode, options) => __awaiter(void 0, void 0, void 0, function* () { return false; }),
-    getAffiliateDetails: (affiliateCode) => __awaiter(void 0, void 0, void 0, function* () { return null; }),
-    getAffiliateLookupResult: (affiliateCode, trackUsage) => __awaiter(void 0, void 0, void 0, function* () { return ({ status: 'notConfigured', details: null }); }),
-    setInsertAffiliateIdentifier: (referringLink) => __awaiter(void 0, void 0, void 0, function* () { }),
+    returnInsertAffiliateIdentifier: (ignoreTimeout) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return ''; }),
+    isAffiliateAttributionValid: () => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return false; }),
+    getAffiliateStoredDate: () => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return null; }),
+    getAffiliateExpiryTimestamp: () => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return null; }),
+    validatePurchaseWithIapticAPI: (jsonIapPurchase, iapticAppId, iapticAppName, iapticPublicKey) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return false; }),
+    returnUserAccountTokenAndStoreExpectedTransaction: () => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return ''; }),
+    storeExpectedStoreTransaction: (purchaseToken) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { }),
+    trackEvent: (eventName) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { }),
+    setShortCode: (shortCode, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return false; }),
+    getAffiliateDetails: (affiliateCode) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return null; }),
+    getAffiliateLookupResult: (affiliateCode, trackUsage) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return ({ status: 'notConfigured', details: null }); }),
+    setInsertAffiliateIdentifier: (referringLink) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { }),
     setInsertAffiliateIdentifierChangeCallback: (callback) => { },
-    handleInsertLinks: (url) => __awaiter(void 0, void 0, void 0, function* () { return false; }),
-    initialize: (code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly) => __awaiter(void 0, void 0, void 0, function* () { }),
+    handleInsertLinks: (url) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return false; }),
+    initialize: (code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { }),
     setLogger: (logger) => { },
     isInitialized: false,
-    createAffiliateForUser: (email, name, options) => __awaiter(void 0, void 0, void 0, function* () { return ({ status: 'error', errorCode: 'NOT_INITIALIZED' }); }),
-    verifyAffiliateCode: (email, code, name, options) => __awaiter(void 0, void 0, void 0, function* () { return ({ status: 'error', errorCode: 'NOT_INITIALIZED' }); }),
-    setReferrerAccount: (options) => __awaiter(void 0, void 0, void 0, function* () { return false; }),
-    getMyAffiliateDetails: () => __awaiter(void 0, void 0, void 0, function* () { return null; }),
-    isUserAnAffiliate: () => __awaiter(void 0, void 0, void 0, function* () { return false; }),
-    signOutAffiliate: () => __awaiter(void 0, void 0, void 0, function* () { }),
-    getReferralProgramConfig: () => __awaiter(void 0, void 0, void 0, function* () { return null; }),
-    shareReferralLink: (message) => __awaiter(void 0, void 0, void 0, function* () { return false; }),
+    createAffiliateForUser: (email, name, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return ({ status: 'error', errorCode: 'NOT_INITIALIZED' }); }),
+    verifyAffiliateCode: (email, code, name, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return ({ status: 'error', errorCode: 'NOT_INITIALIZED' }); }),
+    setReferrerAccount: (options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return false; }),
+    getMyAffiliateDetails: () => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return null; }),
+    isUserAnAffiliate: () => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return false; }),
+    signOutAffiliate: () => tslib_1.__awaiter(void 0, void 0, void 0, function* () { }),
+    getReferralProgramConfig: () => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return null; }),
+    shareReferralLink: (message) => tslib_1.__awaiter(void 0, void 0, void 0, function* () { return false; }),
 });
 const DeepLinkIapProvider = ({ children, }) => {
     const [referrerLink, setReferrerLink] = (0, react_1.useState)('');
@@ -133,7 +99,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     const handleInsertLinksImplRef = (0, react_1.useRef)(null);
     const referralDepsRef = (0, react_1.useRef)(null);
     // MARK: Initialize the SDK
-    const initializeImpl = (companyCodeParam_1, ...args_1) => __awaiter(void 0, [companyCodeParam_1, ...args_1], void 0, function* (companyCodeParam, verboseLoggingParam = false, insertLinksEnabledParam = false, insertLinksClipboardEnabledParam = false, affiliateAttributionActiveTimeParam, preventAffiliateTransferParam = false, insertLinksClipboardOnlyParam = false) {
+    const initializeImpl = (companyCodeParam_1, ...args_1) => tslib_1.__awaiter(void 0, [companyCodeParam_1, ...args_1], void 0, function* (companyCodeParam, verboseLoggingParam = false, insertLinksEnabledParam = false, insertLinksClipboardEnabledParam = false, affiliateAttributionActiveTimeParam, preventAffiliateTransferParam = false, insertLinksClipboardOnlyParam = false) {
         // Prevent multiple concurrent initialization attempts
         if (isInitialized || isInitializingRef.current) {
             return;
@@ -203,7 +169,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     // EFFECT TO FETCH USER ID AND REF LINK
     // IF ALREADY EXISTS IN ASYNC STORAGE
     (0, react_1.useEffect)(() => {
-        const fetchAsyncEssentials = () => __awaiter(void 0, void 0, void 0, function* () {
+        const fetchAsyncEssentials = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
             try {
                 verboseLog('Loading stored data from AsyncStorage...');
                 const uId = yield getValueFromAsync(ASYNC_KEYS.USER_ID);
@@ -257,7 +223,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         if (!isInitialized)
             return;
         // Handle app launch with URL (equivalent to didFinishLaunchingWithOptions)
-        const handleInitialURL = () => __awaiter(void 0, void 0, void 0, function* () {
+        const handleInitialURL = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
             try {
                 const initialUrl = yield react_native_1.Linking.getInitialURL();
                 if (initialUrl) {
@@ -276,7 +242,7 @@ const DeepLinkIapProvider = ({ children, }) => {
             }
         });
         // Handle URL opening while app is running (equivalent to open url)
-        const handleUrlChange = (event) => __awaiter(void 0, void 0, void 0, function* () {
+        const handleUrlChange = (event) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
             try {
                 verboseLog(`URL opened while app running: ${event.url}`);
                 const handled = yield handleDeepLink(event.url);
@@ -292,7 +258,7 @@ const DeepLinkIapProvider = ({ children, }) => {
             }
         });
         // Platform-specific deep link handler
-        const handleDeepLink = (url) => __awaiter(void 0, void 0, void 0, function* () {
+        const handleDeepLink = (url) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
             try {
                 verboseLog(`Platform detection: Platform.OS = ${react_native_1.Platform.OS}`);
                 // App Links (Android) and Universal Links (iOS) both use https://
@@ -331,7 +297,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         if (react_native_1.Platform.OS === 'android' && isInitialized && insertLinksEnabled) {
             verboseLog('Install referrer effect - Platform.OS is android, isInitialized is true, and insertLinksEnabled is true');
             // Ensure user ID is generated before processing install referrer
-            const initializeAndCapture = () => __awaiter(void 0, void 0, void 0, function* () {
+            const initializeAndCapture = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
                 yield generateThenSetUserID();
                 verboseLog('Install referrer effect - Generating user ID and capturing install referrer');
                 captureInstallReferrer();
@@ -340,7 +306,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     }, [isInitialized, insertLinksEnabled]);
     function generateThenSetUserID() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return tslib_1.__awaiter(this, void 0, void 0, function* () {
             verboseLog('Getting or generating user ID...');
             let userId = yield getValueFromAsync(ASYNC_KEYS.USER_ID);
             if (!userId) {
@@ -399,7 +365,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     };
     // Handles Android deep links with insertAffiliate parameter
-    const handleInsertLinkAndroid = (url) => __awaiter(void 0, void 0, void 0, function* () {
+    const handleInsertLinkAndroid = (url) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             // Check if deep links are enabled
             if (!insertLinksEnabled) {
@@ -446,7 +412,7 @@ const DeepLinkIapProvider = ({ children, }) => {
      * Captures install referrer data from Google Play Store
      * This method automatically extracts referral parameters and processes them
      */
-    const captureInstallReferrer = (...args_1) => __awaiter(void 0, [...args_1], void 0, function* (retryCount = 0) {
+    const captureInstallReferrer = (...args_1) => tslib_1.__awaiter(void 0, [...args_1], void 0, function* (retryCount = 0) {
         try {
             // Check if deep links are enabled
             if (!insertLinksEnabled) {
@@ -519,7 +485,7 @@ const DeepLinkIapProvider = ({ children, }) => {
      * Processes the raw install referrer data and extracts insertAffiliate parameter
      * @param rawReferrer The raw referrer string from Play Store
      */
-    const processInstallReferrerData = (rawReferrer) => __awaiter(void 0, void 0, void 0, function* () {
+    const processInstallReferrerData = (rawReferrer) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             verboseLog('Processing install referrer data...');
             if (!rawReferrer || rawReferrer.length === 0) {
@@ -556,7 +522,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     // Handles Insert Links deep linking - equivalent to iOS handleInsertLinks
-    const handleInsertLinksImpl = (url) => __awaiter(void 0, void 0, void 0, function* () {
+    const handleInsertLinksImpl = (url) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         var _a;
         try {
             loggerRef.current.info(`Attempting to handle URL: ${url}`);
@@ -592,7 +558,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     // Handle custom URL schemes like ia-companycode://shortcode
-    const handleCustomURLScheme = (url, protocol) => __awaiter(void 0, void 0, void 0, function* () {
+    const handleCustomURLScheme = (url, protocol) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const scheme = protocol.replace(':', '');
             if (!scheme.startsWith('ia-')) {
@@ -623,7 +589,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     });
     // Handle universal links like https://insertaffiliate.link/companycode/shortcode
     // Also supports legacy format: https://insertaffiliate.link/V1/companycode/shortcode
-    const handleUniversalLink = (url) => __awaiter(void 0, void 0, void 0, function* () {
+    const handleUniversalLink = (url) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const pathMatch = url.match(/^https?:\/\/[^\/]+(\/[^?#]*)?/);
             const pathname = (pathMatch === null || pathMatch === void 0 ? void 0 : pathMatch[1]) || '';
@@ -659,7 +625,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     });
     // Handle universal links from custom domains (e.g. https://links.yourcompany.com/companycode/shortcode)
     // iOS only delivers universal links for domains in the app's Associated Domains entitlement
-    const handleCustomDomainUniversalLink = (url) => __awaiter(void 0, void 0, void 0, function* () {
+    const handleCustomDomainUniversalLink = (url) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const pathMatch = url.match(/^https?:\/\/[^\/]+(\/[^?#]*)?/);
             const pathname = (pathMatch === null || pathMatch === void 0 ? void 0 : pathMatch[1]) || '';
@@ -689,7 +655,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     // An explicit "not found" (404, or an error in the body) discards the code. When the server can't
     // confirm or reject it (network failure, server error, unreadable response), the code from the
     // link is stored rather than losing the attribution.
-    const validateAndStoreShortCode = (shortCode, linkCompanyCode, source) => __awaiter(void 0, void 0, void 0, function* () {
+    const validateAndStoreShortCode = (shortCode, linkCompanyCode, source) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         var _a, _b;
         const uppercasedShortCode = shortCode.toUpperCase();
         // Storing the same code is a no-op, so skip the call (it counts as a click)
@@ -829,18 +795,18 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     };
     // Helper funciton Storage / Retrieval
-    const saveValueInAsync = (key, value) => __awaiter(void 0, void 0, void 0, function* () {
+    const saveValueInAsync = (key, value) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         yield async_storage_1.default.setItem(key, value);
     });
-    const getValueFromAsync = (key) => __awaiter(void 0, void 0, void 0, function* () {
+    const getValueFromAsync = (key) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         const response = yield async_storage_1.default.getItem(key);
         return response;
     });
-    const clearAsyncStorage = () => __awaiter(void 0, void 0, void 0, function* () {
+    const clearAsyncStorage = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         yield async_storage_1.default.clear();
     });
     // Helper function to get company code from ref or storage (uses ref to avoid stale closures)
-    const getActiveCompanyCode = () => __awaiter(void 0, void 0, void 0, function* () {
+    const getActiveCompanyCode = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         verboseLog('Getting active company code...');
         let activeCompanyCode = companyCodeRef.current;
         verboseLog(`Company code in ref: ${activeCompanyCode || 'empty'}`);
@@ -879,7 +845,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     };
     // Reports a new affiliate association to the backend for tracking.
     // Only reports each unique affiliateIdentifier once to prevent duplicates.
-    const reportAffiliateAssociationIfNeeded = (affiliateIdentifier, source) => __awaiter(void 0, void 0, void 0, function* () {
+    const reportAffiliateAssociationIfNeeded = (affiliateIdentifier, source) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const activeCompanyCode = yield getActiveCompanyCode();
             if (!activeCompanyCode) {
@@ -924,7 +890,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     });
     // Reports SDK initialization to the backend for onboarding verification.
     // Only reports once per install to minimize server load.
-    const reportSdkInitIfNeeded = (companyCode, verboseLogging) => __awaiter(void 0, void 0, void 0, function* () {
+    const reportSdkInitIfNeeded = (companyCode, verboseLogging) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             // Only report once per install
             const alreadyReported = yield async_storage_1.default.getItem(ASYNC_KEYS.SDK_INIT_REPORTED);
@@ -960,7 +926,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     });
     // MARK: - Deep Linking Utilities
     // Retrieves and validates clipboard content for UUID format
-    const getClipboardUUID = () => __awaiter(void 0, void 0, void 0, function* () {
+    const getClipboardUUID = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         // Check if clipboard access is enabled
         if (!insertLinksClipboardEnabledRef.current) {
             return null;
@@ -994,7 +960,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     };
     // MARK: - System Info Collection
     // Gets network connection type and interface information
-    const getNetworkInfo = () => __awaiter(void 0, void 0, void 0, function* () {
+    const getNetworkInfo = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const connectionInfo = {
                 connectionType: 'unknown',
@@ -1050,7 +1016,7 @@ const DeepLinkIapProvider = ({ children, }) => {
             };
         }
     });
-    const getNetworkPathInfo = () => __awaiter(void 0, void 0, void 0, function* () {
+    const getNetworkPathInfo = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const netInfo = yield netinfo_1.default.fetch();
             // Default values - only set to true when proven
@@ -1142,7 +1108,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     // Collects basic system information for deep linking (non-identifying data only)
-    const getSystemInfo = () => __awaiter(void 0, void 0, void 0, function* () {
+    const getSystemInfo = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         const systemInfo = {};
         try {
             systemInfo.systemName = yield react_native_device_info_1.default.getSystemName();
@@ -1171,7 +1137,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
         return systemInfo;
     });
-    const getEnhancedSystemInfo = () => __awaiter(void 0, void 0, void 0, function* () {
+    const getEnhancedSystemInfo = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         verboseLog('Collecting enhanced system information...');
         let systemInfo = yield getSystemInfo();
         verboseLog(`System info: ${JSON.stringify(systemInfo)}`);
@@ -1301,7 +1267,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     // Sends the clipboard ID with no device details, and nothing at all when there isn't one
-    const sendClipboardIdToBackend = () => __awaiter(void 0, void 0, void 0, function* () {
+    const sendClipboardIdToBackend = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         const clipboardID = yield getClipboardUUID();
         if (!clipboardID) {
             // Marked as done so the paste prompt doesn't come back on every launch
@@ -1312,7 +1278,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         yield sendSystemInfoToBackend({ clipboardID });
     });
     // Sends enhanced system info to the backend API for deep link event tracking
-    const sendSystemInfoToBackend = (systemInfo) => __awaiter(void 0, void 0, void 0, function* () {
+    const sendSystemInfoToBackend = (systemInfo) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         if (verboseLoggingRef.current) {
             loggerRef.current.info('Sending system info to backend...');
         }
@@ -1360,7 +1326,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         const isValidCharacters = /^[a-zA-Z0-9_]+$/.test(referringLink);
         return isValidCharacters && referringLink.length >= 3 && referringLink.length <= 25;
     };
-    const getAffiliateLookupResultImpl = (affiliateCode_1, ...args_1) => __awaiter(void 0, [affiliateCode_1, ...args_1], void 0, function* (affiliateCode, trackUsage = false) {
+    const getAffiliateLookupResultImpl = (affiliateCode_1, ...args_1) => tslib_1.__awaiter(void 0, [affiliateCode_1, ...args_1], void 0, function* (affiliateCode, trackUsage = false) {
         try {
             const activeCompanyCode = yield getActiveCompanyCode();
             if (!activeCompanyCode) {
@@ -1414,11 +1380,11 @@ const DeepLinkIapProvider = ({ children, }) => {
     // Kept for backward compatibility: collapses 'notFound' and 'lookupFailed' into the same
     // null result, exactly as before. Use getAffiliateLookupResult if you need to tell an
     // invalid code apart from a backend outage.
-    const getAffiliateDetailsImpl = (affiliateCode) => __awaiter(void 0, void 0, void 0, function* () {
+    const getAffiliateDetailsImpl = (affiliateCode) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         const result = yield getAffiliateLookupResultImpl(affiliateCode);
         return result.details;
     });
-    const setShortCodeImpl = (shortCode, options) => __awaiter(void 0, void 0, void 0, function* () {
+    const setShortCodeImpl = (shortCode, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         var _a;
         loggerRef.current.info('Setting short code.');
         yield generateThenSetUserID();
@@ -1442,7 +1408,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     function getOrCreateUserAccountToken() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return tslib_1.__awaiter(this, void 0, void 0, function* () {
             let userAccountToken = yield getValueFromAsync(ASYNC_KEYS.USER_ACCOUNT_TOKEN);
             if (!userAccountToken) {
                 userAccountToken = UUID();
@@ -1452,7 +1418,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         });
     }
     ;
-    const returnUserAccountTokenAndStoreExpectedTransactionImpl = () => __awaiter(void 0, void 0, void 0, function* () {
+    const returnUserAccountTokenAndStoreExpectedTransactionImpl = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const shortCode = yield returnInsertAffiliateIdentifierImpl();
             if (!shortCode) {
@@ -1486,7 +1452,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         ;
     });
     // MARK: Return Insert Affiliate Identifier
-    const returnInsertAffiliateIdentifierImpl = (...args_1) => __awaiter(void 0, [...args_1], void 0, function* (ignoreTimeout = false) {
+    const returnInsertAffiliateIdentifierImpl = (...args_1) => tslib_1.__awaiter(void 0, [...args_1], void 0, function* (ignoreTimeout = false) {
         try {
             verboseLog(`Getting insert affiliate identifier (ignoreTimeout: ${ignoreTimeout})...`);
             // If timeout is enabled and we're not ignoring it, check validity first
@@ -1531,7 +1497,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     });
     // MARK: Attribution Timeout Functions
     // Check if the current affiliate attribution is still valid based on timeout
-    const isAffiliateAttributionValidImpl = () => __awaiter(void 0, void 0, void 0, function* () {
+    const isAffiliateAttributionValidImpl = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             // If no timeout is set, attribution is always valid
             if (!affiliateAttributionActiveTime) {
@@ -1555,7 +1521,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     // Get the date when the affiliate identifier was stored
-    const getAffiliateStoredDateImpl = () => __awaiter(void 0, void 0, void 0, function* () {
+    const getAffiliateStoredDateImpl = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const storedDateString = yield getValueFromAsync(ASYNC_KEYS.AFFILIATE_STORED_DATE);
             if (!storedDateString) {
@@ -1573,7 +1539,7 @@ const DeepLinkIapProvider = ({ children, }) => {
     });
     // Get the timestamp when attribution expires (stored date + timeout duration in ms)
     // Returns null if no timeout is configured or no stored date exists
-    const getAffiliateExpiryTimestampImpl = () => __awaiter(void 0, void 0, void 0, function* () {
+    const getAffiliateExpiryTimestampImpl = () => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             if (!affiliateAttributionActiveTime) {
                 verboseLog('No attribution timeout configured, no expiry timestamp');
@@ -1595,7 +1561,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     // MARK: Insert Affiliate Identifier
-    const setInsertAffiliateIdentifierImpl = (referringLink) => __awaiter(void 0, void 0, void 0, function* () {
+    const setInsertAffiliateIdentifierImpl = (referringLink) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         loggerRef.current.info('Setting affiliate identifier.');
         verboseLog(`Input referringLink: ${referringLink}`);
         try {
@@ -1671,7 +1637,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     function storeInsertAffiliateIdentifier(_a) {
-        return __awaiter(this, arguments, void 0, function* ({ link, source }) {
+        return tslib_1.__awaiter(this, arguments, void 0, function* ({ link, source }) {
             verboseLog(`Storing affiliate identifier: ${link} (source: ${source})`);
             // Check if we're trying to store the same link (prevent duplicate storage)
             const existingLink = yield getValueFromAsync(ASYNC_KEYS.REFERRER_LINK);
@@ -1710,7 +1676,7 @@ const DeepLinkIapProvider = ({ children, }) => {
             }
         });
     }
-    const validatePurchaseWithIapticAPIImpl = (jsonIapPurchase, iapticAppId, iapticAppName, iapticPublicKey) => __awaiter(void 0, void 0, void 0, function* () {
+    const validatePurchaseWithIapticAPIImpl = (jsonIapPurchase, iapticAppId, iapticAppName, iapticPublicKey) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         var _a;
         try {
             // Check for E_IAP_NOT_AVAILABLE error in development environment
@@ -1796,7 +1762,7 @@ const DeepLinkIapProvider = ({ children, }) => {
             return false;
         }
     });
-    const storeExpectedStoreTransactionImpl = (purchaseToken) => __awaiter(void 0, void 0, void 0, function* () {
+    const storeExpectedStoreTransactionImpl = (purchaseToken) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         verboseLog(`Storing expected store transaction with token: ${purchaseToken}`);
         const activeCompanyCode = yield getActiveCompanyCode();
         if (!activeCompanyCode) {
@@ -1845,7 +1811,7 @@ const DeepLinkIapProvider = ({ children, }) => {
         }
     });
     // MARK: Track Event
-    const trackEventImpl = (eventName) => __awaiter(void 0, void 0, void 0, function* () {
+    const trackEventImpl = (eventName) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             verboseLog(`Tracking event: ${eventName}`);
             const activeCompanyCode = yield getActiveCompanyCode();
@@ -1888,7 +1854,7 @@ const DeepLinkIapProvider = ({ children, }) => {
             return Promise.reject(error);
         }
     });
-    const fetchOfferCode = (affiliateLink) => __awaiter(void 0, void 0, void 0, function* () {
+    const fetchOfferCode = (affiliateLink) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             const activeCompanyCode = yield getActiveCompanyCode();
             if (!activeCompanyCode) {
@@ -1935,7 +1901,7 @@ const DeepLinkIapProvider = ({ children, }) => {
             return null;
         }
     });
-    const retrieveAndStoreOfferCode = (affiliateLink) => __awaiter(void 0, void 0, void 0, function* () {
+    const retrieveAndStoreOfferCode = (affiliateLink) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         try {
             verboseLog(`Attempting to retrieve and store offer code for: ${affiliateLink}`);
             const offerCode = yield fetchOfferCode(affiliateLink);
@@ -1997,43 +1963,43 @@ const DeepLinkIapProvider = ({ children, }) => {
     // STABLE WRAPPERS: useCallback with [] deps that delegate to refs
     // These provide stable function references that always call current implementations
     // ============================================================================
-    const initialize = (0, react_1.useCallback)((code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly) => __awaiter(void 0, void 0, void 0, function* () {
+    const initialize = (0, react_1.useCallback)((code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return initializeImplRef.current(code, verboseLogging, insertLinksEnabled, insertLinksClipboardEnabled, affiliateAttributionActiveTime, preventAffiliateTransfer, insertLinksClipboardOnly);
     }), []);
-    const setShortCode = (0, react_1.useCallback)((shortCode, options) => __awaiter(void 0, void 0, void 0, function* () {
+    const setShortCode = (0, react_1.useCallback)((shortCode, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return setShortCodeImplRef.current(shortCode, options);
     }), []);
-    const getAffiliateDetails = (0, react_1.useCallback)((affiliateCode) => __awaiter(void 0, void 0, void 0, function* () {
+    const getAffiliateDetails = (0, react_1.useCallback)((affiliateCode) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return getAffiliateDetailsImplRef.current(affiliateCode);
     }), []);
-    const getAffiliateLookupResult = (0, react_1.useCallback)((affiliateCode, trackUsage) => __awaiter(void 0, void 0, void 0, function* () {
+    const getAffiliateLookupResult = (0, react_1.useCallback)((affiliateCode, trackUsage) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return getAffiliateLookupResultImplRef.current(affiliateCode, trackUsage);
     }), []);
-    const returnInsertAffiliateIdentifier = (0, react_1.useCallback)((ignoreTimeout) => __awaiter(void 0, void 0, void 0, function* () {
+    const returnInsertAffiliateIdentifier = (0, react_1.useCallback)((ignoreTimeout) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return returnInsertAffiliateIdentifierImplRef.current(ignoreTimeout);
     }), []);
-    const isAffiliateAttributionValid = (0, react_1.useCallback)(() => __awaiter(void 0, void 0, void 0, function* () {
+    const isAffiliateAttributionValid = (0, react_1.useCallback)(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return isAffiliateAttributionValidImplRef.current();
     }), []);
-    const getAffiliateStoredDate = (0, react_1.useCallback)(() => __awaiter(void 0, void 0, void 0, function* () {
+    const getAffiliateStoredDate = (0, react_1.useCallback)(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return getAffiliateStoredDateImplRef.current();
     }), []);
-    const getAffiliateExpiryTimestamp = (0, react_1.useCallback)(() => __awaiter(void 0, void 0, void 0, function* () {
+    const getAffiliateExpiryTimestamp = (0, react_1.useCallback)(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return getAffiliateExpiryTimestampImplRef.current();
     }), []);
-    const storeExpectedStoreTransaction = (0, react_1.useCallback)((purchaseToken) => __awaiter(void 0, void 0, void 0, function* () {
+    const storeExpectedStoreTransaction = (0, react_1.useCallback)((purchaseToken) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return storeExpectedStoreTransactionImplRef.current(purchaseToken);
     }), []);
-    const returnUserAccountTokenAndStoreExpectedTransaction = (0, react_1.useCallback)(() => __awaiter(void 0, void 0, void 0, function* () {
+    const returnUserAccountTokenAndStoreExpectedTransaction = (0, react_1.useCallback)(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return returnUserAccountTokenAndStoreExpectedTransactionImplRef.current();
     }), []);
-    const validatePurchaseWithIapticAPI = (0, react_1.useCallback)((jsonIapPurchase, iapticAppId, iapticAppName, iapticPublicKey) => __awaiter(void 0, void 0, void 0, function* () {
+    const validatePurchaseWithIapticAPI = (0, react_1.useCallback)((jsonIapPurchase, iapticAppId, iapticAppName, iapticPublicKey) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return validatePurchaseWithIapticAPIImplRef.current(jsonIapPurchase, iapticAppId, iapticAppName, iapticPublicKey);
     }), []);
-    const trackEvent = (0, react_1.useCallback)((eventName) => __awaiter(void 0, void 0, void 0, function* () {
+    const trackEvent = (0, react_1.useCallback)((eventName) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return trackEventImplRef.current(eventName);
     }), []);
-    const setInsertAffiliateIdentifier = (0, react_1.useCallback)((referringLink) => __awaiter(void 0, void 0, void 0, function* () {
+    const setInsertAffiliateIdentifier = (0, react_1.useCallback)((referringLink) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return setInsertAffiliateIdentifierImplRef.current(referringLink);
     }), []);
     const setInsertAffiliateIdentifierChangeCallbackHandler = (0, react_1.useCallback)((callback) => {
@@ -2054,35 +2020,35 @@ const DeepLinkIapProvider = ({ children, }) => {
             });
         }
     }, []);
-    const handleInsertLinks = (0, react_1.useCallback)((url) => __awaiter(void 0, void 0, void 0, function* () {
+    const handleInsertLinks = (0, react_1.useCallback)((url) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return handleInsertLinksImplRef.current(url);
     }), []);
     const setLogger = (0, react_1.useCallback)((logger) => {
         loggerRef.current = logger;
     }, []);
     // In-app referrals: logic lives in referrals.ts
-    const createAffiliateForUser = (0, react_1.useCallback)((email, name, options) => __awaiter(void 0, void 0, void 0, function* () {
+    const createAffiliateForUser = (0, react_1.useCallback)((email, name, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return referrals.createAffiliateForUser(referralDepsRef.current, email, name, options);
     }), []);
-    const verifyAffiliateCode = (0, react_1.useCallback)((email, code, name, options) => __awaiter(void 0, void 0, void 0, function* () {
+    const verifyAffiliateCode = (0, react_1.useCallback)((email, code, name, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return referrals.verifyAffiliateCode(referralDepsRef.current, email, code, name, options);
     }), []);
-    const setReferrerAccount = (0, react_1.useCallback)((options) => __awaiter(void 0, void 0, void 0, function* () {
+    const setReferrerAccount = (0, react_1.useCallback)((options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return referrals.setReferrerAccount(referralDepsRef.current, options);
     }), []);
-    const getMyAffiliateDetails = (0, react_1.useCallback)(() => __awaiter(void 0, void 0, void 0, function* () {
+    const getMyAffiliateDetails = (0, react_1.useCallback)(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return referrals.getMyAffiliateDetails(referralDepsRef.current);
     }), []);
-    const isUserAnAffiliate = (0, react_1.useCallback)(() => __awaiter(void 0, void 0, void 0, function* () {
+    const isUserAnAffiliate = (0, react_1.useCallback)(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return referrals.isUserAnAffiliate(referralDepsRef.current);
     }), []);
-    const signOutAffiliate = (0, react_1.useCallback)(() => __awaiter(void 0, void 0, void 0, function* () {
+    const signOutAffiliate = (0, react_1.useCallback)(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return referrals.signOutAffiliate(referralDepsRef.current);
     }), []);
-    const getReferralProgramConfig = (0, react_1.useCallback)(() => __awaiter(void 0, void 0, void 0, function* () {
+    const getReferralProgramConfig = (0, react_1.useCallback)(() => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return referrals.getReferralProgramConfig(referralDepsRef.current);
     }), []);
-    const shareReferralLink = (0, react_1.useCallback)((message) => __awaiter(void 0, void 0, void 0, function* () {
+    const shareReferralLink = (0, react_1.useCallback)((message) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
         return referrals.shareReferralLink(referralDepsRef.current, message);
     }), []);
     return (react_1.default.createElement(exports.DeepLinkIapContext.Provider, { value: {
