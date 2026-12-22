@@ -1,18 +1,7 @@
 "use strict";
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.openShareSheet = exports.shareReferralLink = exports.getReferralProgramConfig = exports.signOutAffiliate = exports.isUserAnAffiliate = exports.setReferrerAccount = exports.getMyAffiliateDetails = exports.verifyAffiliateCode = exports.createAffiliateForUser = exports.isTokenRejected = exports.describeError = exports.buildReferralShareText = exports.normalizeVerificationCode = exports.parseEnrolResponse = exports.parseReferralProgramConfig = exports.parseMyAffiliateDetails = exports.isPremiumActive = exports.rewardCodesForPlatform = exports.parseRewardCodes = exports.parseReferrerAffiliate = void 0;
+const tslib_1 = require("tslib");
 // In-app referrals: turn the app's own user into an affiliate, read their
 // referral stats and share their link. Backend: /V1/sdk/affiliate.
 //
@@ -20,8 +9,8 @@ exports.openShareSheet = exports.shareReferralLink = exports.getReferralProgramC
 // user's own stats needs the device token issued on enrol/verify. The token is
 // stored per company ID in AsyncStorage and is never logged.
 const react_native_1 = require("react-native");
-const axios_1 = __importDefault(require("axios"));
-const async_storage_1 = __importDefault(require("@react-native-async-storage/async-storage"));
+const axios_1 = tslib_1.__importDefault(require("axios"));
+const async_storage_1 = tslib_1.__importDefault(require("@react-native-async-storage/async-storage"));
 const API_BASE = 'https://api.insertaffiliate.com/V1/sdk/affiliate';
 const TOKEN_HEADER = 'X-Insert-Affiliate-Token';
 const TOKEN_KEY_PREFIX = '@app_referrer_token_';
@@ -178,7 +167,7 @@ const describeError = (error) => {
 exports.describeError = describeError;
 // TOKEN STORAGE
 const tokenKey = (companyId) => `${TOKEN_KEY_PREFIX}${companyId}`;
-const readToken = (companyId) => __awaiter(void 0, void 0, void 0, function* () {
+const readToken = (companyId) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     try {
         return yield async_storage_1.default.getItem(tokenKey(companyId));
     }
@@ -186,10 +175,10 @@ const readToken = (companyId) => __awaiter(void 0, void 0, void 0, function* () 
         return null;
     }
 });
-const saveToken = (companyId, token) => __awaiter(void 0, void 0, void 0, function* () {
+const saveToken = (companyId, token) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     yield async_storage_1.default.setItem(tokenKey(companyId), token);
 });
-const clearToken = (companyId) => __awaiter(void 0, void 0, void 0, function* () {
+const clearToken = (companyId) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     yield async_storage_1.default.removeItem(tokenKey(companyId));
 });
 // True only when the server says the token itself is no longer valid. Any
@@ -201,7 +190,7 @@ const isTokenRejected = (httpStatus, data) => {
 exports.isTokenRejected = isTokenRejected;
 // Clears the rejected token, unless an enrol or verify saved a newer one while
 // the request was in flight.
-const clearRejectedToken = (companyId, rejectedToken) => __awaiter(void 0, void 0, void 0, function* () {
+const clearRejectedToken = (companyId, rejectedToken) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     if ((yield readToken(companyId)) === rejectedToken) {
         yield clearToken(companyId);
     }
@@ -213,7 +202,7 @@ const requestOptions = (headers = {}) => ({
 });
 // The active company ID, or null when there is none or it could not be read
 // (storage errors are logged, never thrown).
-const readCompanyId = (deps, action) => __awaiter(void 0, void 0, void 0, function* () {
+const readCompanyId = (deps, action) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     try {
         const companyId = yield deps.getCompanyId();
         if (!companyId)
@@ -237,7 +226,7 @@ const networkError = () => ({
 });
 // The device id, the phone's OS (so the server can pick the referrer's reward
 // store) and any app-supplied accounts, with empty values left out.
-const identityBody = (deps, options) => __awaiter(void 0, void 0, void 0, function* () {
+const identityBody = (deps, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     const body = {};
     let deviceId = null;
     try {
@@ -258,7 +247,7 @@ const identityBody = (deps, options) => __awaiter(void 0, void 0, void 0, functi
         body.os = react_native_1.Platform.OS;
     return body;
 });
-const postEnrolment = (deps, path, body, options) => __awaiter(void 0, void 0, void 0, function* () {
+const postEnrolment = (deps, path, body, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     const companyId = yield readCompanyId(deps, `${path} referrer`);
     if (!companyId)
         return notInitialized();
@@ -285,7 +274,7 @@ const verifyAffiliateCode = (deps, email, code, name, options) => postEnrolment(
     name: name || '',
 }, options);
 exports.verifyAffiliateCode = verifyAffiliateCode;
-const getMyAffiliateDetails = (deps) => __awaiter(void 0, void 0, void 0, function* () {
+const getMyAffiliateDetails = (deps) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     const companyId = yield readCompanyId(deps, 'get referrer details');
     if (!companyId)
         return null;
@@ -315,7 +304,7 @@ const getMyAffiliateDetails = (deps) => __awaiter(void 0, void 0, void 0, functi
 exports.getMyAffiliateDetails = getMyAffiliateDetails;
 // Saves the referrer's app accounts after they joined (for users who subscribe
 // or log in later). The server then grants any rewards that were waiting.
-const setReferrerAccount = (deps, options) => __awaiter(void 0, void 0, void 0, function* () {
+const setReferrerAccount = (deps, options) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     const companyId = yield readCompanyId(deps, 'set referrer account');
     if (!companyId)
         return false;
@@ -341,7 +330,7 @@ const setReferrerAccount = (deps, options) => __awaiter(void 0, void 0, void 0, 
     }
 });
 exports.setReferrerAccount = setReferrerAccount;
-const isUserAnAffiliate = (deps) => __awaiter(void 0, void 0, void 0, function* () {
+const isUserAnAffiliate = (deps) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     const companyId = yield readCompanyId(deps, 'check referrer');
     if (!companyId)
         return false;
@@ -349,7 +338,7 @@ const isUserAnAffiliate = (deps) => __awaiter(void 0, void 0, void 0, function* 
 });
 exports.isUserAnAffiliate = isUserAnAffiliate;
 // Never rejects; a storage error is logged and the token may remain.
-const signOutAffiliate = (deps) => __awaiter(void 0, void 0, void 0, function* () {
+const signOutAffiliate = (deps) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     const companyId = yield readCompanyId(deps, 'sign out referrer');
     if (!companyId)
         return;
@@ -362,7 +351,7 @@ const signOutAffiliate = (deps) => __awaiter(void 0, void 0, void 0, function* (
     }
 });
 exports.signOutAffiliate = signOutAffiliate;
-const getReferralProgramConfig = (deps) => __awaiter(void 0, void 0, void 0, function* () {
+const getReferralProgramConfig = (deps) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     const companyId = yield readCompanyId(deps, 'get referral program config');
     if (!companyId)
         return null;
@@ -382,7 +371,7 @@ const getReferralProgramConfig = (deps) => __awaiter(void 0, void 0, void 0, fun
 exports.getReferralProgramConfig = getReferralProgramConfig;
 // Opens the system share sheet. Returns false when the user is not an
 // affiliate on this device or the details could not be loaded.
-const shareReferralLink = (deps, message) => __awaiter(void 0, void 0, void 0, function* () {
+const shareReferralLink = (deps, message) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     const [details, config] = yield Promise.all([(0, exports.getMyAffiliateDetails)(deps), (0, exports.getReferralProgramConfig)(deps)]);
     if (!details) {
         deps.verboseLog('Cannot share referral link: no referrer details');
@@ -391,7 +380,7 @@ const shareReferralLink = (deps, message) => __awaiter(void 0, void 0, void 0, f
     return (0, exports.openShareSheet)((0, exports.buildReferralShareText)(details, config ? config.companyName : '', message), deps);
 });
 exports.shareReferralLink = shareReferralLink;
-const openShareSheet = (text, deps) => __awaiter(void 0, void 0, void 0, function* () {
+const openShareSheet = (text, deps) => tslib_1.__awaiter(void 0, void 0, void 0, function* () {
     try {
         yield react_native_1.Share.share({ message: text });
         return true;

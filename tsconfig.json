@@ -9,6 +9,7 @@
     "declaration": true,
     "strict": true,
     "esModuleInterop": true,
+    "importHelpers": true,
     "skipLibCheck": true
   },
   "include": ["src"],
